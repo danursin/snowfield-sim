@@ -164,34 +164,192 @@ $$
 
 which matches the lower bound. So this pattern is optimal under the baseline assumptions.
 
----
-
 ## Scenario B: A Common but Inefficient Path (Center Lane Then Outward)
 
 ### Description
 
-A common approach is:
+A common approach to clearing a rectangular snowfield is to first create a long path down the middle of the field and then push snow outward from this center lane to the boundaries.
 
-1. Make a long path down the middle of the field (parallel to $L$).
-2. Clear strips outward to one boundary on one side.
-3. Return to the center line.
-4. Repeat for the next strip, eventually working to the edge.
-5. Do the same on the other side.
+The methodology analyzed here is:
 
-Intuition: this "feels organized" because you always return to a known reference line (the center), but returning to the center often adds distance without removing new snow.
-
-### What makes it inefficient in this model
-
-Under the baseline assumptions:
-
-- returning to the center line can contribute distance with **zero additional cleared area**, depending on how the path is executed, and
-- even when returning does clear a strip, the organization can force **extra travel** compared to the snake that never needs to traverse an already-cleared corridor.
-
-### Quantifying the inefficiency (template)
-
-Insert amazing analysis here.
+1. First, clear a single center lane of width $S$ along the full length $L$ of the snowfield.
+2. Next, clear the entire left side of the field by repeatedly pushing snow from the edge of the center lane to the left boundary.
+    - After each push, walk back to the center lane without clearing any additional snow.
+    - After returning to the center lane, advance to the next stripe in the length direction.
+3. Once the left side is fully cleared, repeat the same process for the right side.
+4. Movement from one stripe to the next along the edge of the already-cleared center lane is assumed to incur zero distance cost.
+5. Shovel paths are straight, axis-aligned, and obey the baseline assumptions.
 
 ---
+
+### Definitions
+
+- Snowfield dimensions: length $L$, width $W$, with $L \ge W$
+- Shovel width: $S$
+- Constant snow depth: $d(x,y) = C$
+- Number of stripes along the length:
+    $$
+    N = \frac{L}{S}
+    $$
+- After clearing the center lane, the remaining width on each side is:
+    $$
+    \Delta = \frac{W - S}{2}
+    $$
+
+---
+
+### Step 1: Initial pass down the middle
+
+A single pass is made along the center of the snowfield.
+
+- Shoveling distance:
+    $$
+    D_{\text{mid}} = L
+    $$
+- Walking-not-shoveling distance:
+    $$
+    D^*_{\text{mid}} = 0
+    $$
+- Area swept:
+    $$
+    A_{\text{mid}} = SL
+    $$
+- Volume moved:
+    $$
+    V_{\text{mid}} = CSL
+    $$
+
+---
+
+### Step 2: One side (left), entire length
+
+At each stripe, snow is pushed from the edge of the center lane to the boundary over a distance $\Delta$, after which the shoveler walks back to the center lane without clearing any additional snow. Advancing to the next stripe incurs no distance cost.
+
+For one stripe on one side:
+
+- Shoveling distance:
+    $$
+    D_{\text{side,1}} = \Delta
+    $$
+- Walking-not-shoveling distance:
+    $$
+    D^*_{\text{side,1}} = \Delta
+    $$
+- Area swept:
+    $$
+    A_{\text{side,1}} = S\Delta
+    $$
+- Volume moved:
+    $$
+    V_{\text{side,1}} = CS\Delta
+    $$
+
+Summed over all $N$ stripes on the left side:
+
+- Shoveling distance:
+    $$
+    D_{\text{left}} = N\Delta
+    $$
+- Walking-not-shoveling distance:
+    $$
+    D^*_{\text{left}} = N\Delta
+    $$
+- Area swept:
+    $$
+    A_{\text{left}} = NS\Delta = L\Delta
+    $$
+- Volume moved:
+    $$
+    V_{\text{left}} = CL\Delta
+    $$
+
+---
+
+### Step 3: Other side (right), entire length
+
+The right side is symmetric to the left side:
+
+$$
+D_{\text{right}} = N\Delta,\quad
+D^*_{\text{right}} = N\Delta,\quad
+A_{\text{right}} = L\Delta,\quad
+V_{\text{right}} = CL\Delta
+$$
+
+---
+
+### Total distance traveled
+
+#### Shoveling distance $D$
+
+$$
+\begin{aligned}
+D &= D_{\text{mid}} + D_{\text{left}} + D_{\text{right}} \\
+  &= L + 2N\Delta \\
+  &= L + 2\left(\frac{L}{S}\right)\left(\frac{W-S}{2}\right) \\
+  &= L + \frac{L}{S}(W-S) \\
+  &= \frac{LW}{S}
+\end{aligned}
+$$
+
+#### Walking-not-shoveling distance $D^*$
+
+$$
+\begin{aligned}
+D^* &= D^*_{\text{left}} + D^*_{\text{right}} \\
+    &= 2N\Delta \\
+    &= 2\left(\frac{L}{S}\right)\left(\frac{W-S}{2}\right) \\
+    &= \frac{L}{S}(W-S)
+\end{aligned}
+$$
+
+---
+
+### Verify total volume moved
+
+Total swept area:
+
+$$
+\begin{aligned}
+A &= A_{\text{mid}} + A_{\text{left}} + A_{\text{right}} \\
+  &= SL + L\Delta + L\Delta \\
+  &= SL + 2L\left(\frac{W-S}{2}\right) \\
+  &= SL + L(W-S) \\
+  &= LW
+\end{aligned}
+$$
+
+Total volume moved:
+
+$$
+V = CA = CLW
+$$
+
+---
+
+### Inefficiency
+
+The optimal snake-path total travel distance is:
+
+$$
+D_{\text{opt}} = \frac{LW}{S}
+$$
+
+For this center-lane-then-outward method, total travel is:
+
+$$
+D + D^* = \frac{LW}{S} + \frac{L}{S}(W-S)
+$$
+
+The ratio of total travel to the optimal path is:
+
+$$
+\frac{D + D^*}{D_{\text{opt}}}
+= \frac{2W - S}{W}
+= 2 - \frac{S}{W}
+$$
+
+As $S \ll W$, the total distance traveled approaches twice the optimal value, with all inefficiency arising from walking that does not remove additional snow.
 
 ## Planned Extensions
 
