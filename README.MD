@@ -16,15 +16,12 @@ We begin with two scenarios that share the same assumptions and the same base sn
 
 2. **Scenario B (Common but inefficient path):** A typical approach (a central "down-the-middle" lane, then working outward) and a demonstration of why it wastes movement.
 
-Later sections will revisit these scenarios under relaxed assumptions (overflow limits, force penalties, turning costs, non-constant depth, constrained dumping boundaries, etc.).
-
 ---
 
 ## Initial Assumptions
 
 Let the snowfield be a rectangle of length $L$ and width $W$, with $L \ge W$.
 
-- Snow field is a rectangle with a length $L$ and width $W$, where $L \ge W$
 - Can dump snow at any boundary
 - Upon reaching any boundary, the snow is automatically removed with no additional effort and can be dumped infinitely at any boundary
 - No overflow mechanics in the shovel pushing when volume exceeds shovel's physical capacity
@@ -37,7 +34,7 @@ Let the snowfield be a rectangle of length $L$ and width $W$, with $L \ge W$.
 
 ---
 
-## Definitions
+## Mathematical Setup
 
 ### Snowfield
 
@@ -52,9 +49,7 @@ $$
 - $S$ is the _width_ of the shovel (the width of the swept strip).
 - We treat the shovel as sweeping a perfect rectangle of width $S$ along each straight segment.
 
----
-
-## Base Depth Model (Constant Depth)
+### Base Depth Model (Constant Depth)
 
 In the first two scenarios, we assume constant depth:
 
@@ -70,54 +65,27 @@ $$
 
 This value is a hard lower bound on volume moved if every unit of snow is moved exactly once and never re-moved.
 
----
-
-## Path Geometry and Volume Moved on a Segment
+### Path Geometry and Volume on a Segment
 
 For an axis-parallel segment:
 
-- Horizontal segment from $(x_0, y_0)$ to $(x_1, y_0)$ has length:
-    $$
-    D = |x_1 - x_0|.
-    $$
-- Vertical segment from $(x_0, y_0)$ to $(x_0, y_1)$ has length:
-    $$
-    D = |y_1 - y_0|.
-    $$
+- Horizontal segment from $(x_0, y_0)$ to $(x_1, y_0)$ has length $D = |x_1 - x_0|$.
+- Vertical segment from $(x_0, y_0)$ to $(x_0, y_1)$ has length $D = |y_1 - y_0|$.
 
 Given shovel width $S$ and constant depth $C$, a segment of length $D$ sweeps:
 
-- area:
-    $$
-    A = D S,
-    $$
-- volume:
-    $$
-    V = A C = D S C.
-    $$
+- area: $A = DS$
+- volume: $V = AC = DSC$
 
 ---
 
 ## Scenario A: Optimal Clearing Path (Snake Pattern)
 
-### Objective
+### Description
 
-We aim to minimize:
-
-1. total distance traveled by the shoveler, and
-2. total volume moved.
-
-Because all snow must be removed, the total volume in the snowfield gives a lower bound:
-
-$$
-V_{\min} \ge C L W.
-$$
-
-Under the baseline assumptions, the lower bound is achievable when the shovel passes over each point exactly once (no overlap, no rework).
+The snake-pattern sweep minimizes both total distance traveled and total volume moved by ensuring the shovel passes over each point exactly once, achieving the lower bound $V_{\min} = CLW$ with no rework.
 
 ### Construction
-
-A snake-like sweep achieves this:
 
 - Start at any corner.
 - Sweep a strip of width $S$ across the width $W$.
@@ -137,22 +105,13 @@ $$
 D_{\text{opt}} = N \cdot W = \frac{L}{S} \, W = \frac{LW}{S}.
 $$
 
-### Per-pass accounting
+### Analysis
 
 For each pass:
 
-- distance:
-    $$
-    D_{\text{pass}} = W,
-    $$
-- swept area:
-    $$
-    A_{\text{pass}} = S W,
-    $$
-- moved volume:
-    $$
-    V_{\text{pass}} = C S W.
-    $$
+- distance: $D_{\text{pass}} = W$
+- swept area: $A_{\text{pass}} = SW$
+- moved volume: $V_{\text{pass}} = CSW$
 
 Total volume moved across all passes:
 
@@ -162,7 +121,9 @@ V_{\text{opt}} = N \cdot V_{\text{pass}}
 = C L W,
 $$
 
-which matches the lower bound. So this pattern is optimal under the baseline assumptions.
+which matches the lower bound. This pattern is optimal under the baseline assumptions.
+
+---
 
 ## Scenario B: A Common but Inefficient Path (Center Lane Then Outward)
 
@@ -172,26 +133,25 @@ A common approach to clearing a rectangular snowfield is to first create a long 
 
 The methodology analyzed here is:
 
-1. First, clear a single center lane of width $S$ along the full length $L$ of the snowfield.
-2. Next, clear the entire left side of the field by repeatedly pushing snow from the edge of the center lane to the left boundary.
+1. Clear a single center lane of width $S$ along the full length $L$ of the snowfield.
+2. Clear the entire left side of the field by repeatedly pushing snow from the edge of the center lane to the left boundary.
     - After each push, walk back to the center lane without clearing any additional snow.
     - After returning to the center lane, advance to the next stripe in the length direction.
 3. Once the left side is fully cleared, repeat the same process for the right side.
-4. Movement from one stripe to the next along the edge of the already-cleared center lane is assumed to incur zero distance cost.
-5. Shovel paths are straight, axis-aligned, and obey the baseline assumptions.
+
+> **Note:** Advancing from one stripe to the next along the edge of the already-cleared center lane is assumed to incur zero distance cost.
 
 ---
 
 ### Definitions
 
-- Snowfield dimensions: length $L$, width $W$, with $L \ge W$
-- Shovel width: $S$
-- Constant snow depth: $d(x,y) = C$
+Two quantities specific to this scenario:
+
 - Number of stripes along the length:
     $$
     N = \frac{L}{S}
     $$
-- After clearing the center lane, the remaining width on each side is:
+- Remaining half-width on each side after clearing the center lane:
     $$
     \Delta = \frac{W - S}{2}
     $$
@@ -223,26 +183,14 @@ A single pass is made along the center of the snowfield.
 
 ### Step 2: One side (left), entire length
 
-At each stripe, snow is pushed from the edge of the center lane to the boundary over a distance $\Delta$, after which the shoveler walks back to the center lane without clearing any additional snow. Advancing to the next stripe incurs no distance cost.
+At each stripe, snow is pushed from the edge of the center lane to the boundary over a distance $\Delta$, after which the shoveler walks back to the center lane without clearing any additional snow.
 
 For one stripe on one side:
 
-- Shoveling distance:
-    $$
-    D_{\text{side,1}} = \Delta
-    $$
-- Walking-not-shoveling distance:
-    $$
-    D^*_{\text{side,1}} = \Delta
-    $$
-- Area swept:
-    $$
-    A_{\text{side,1}} = S\Delta
-    $$
-- Volume moved:
-    $$
-    V_{\text{side,1}} = CS\Delta
-    $$
+- Shoveling distance: $D_{\text{side,1}} = \Delta$
+- Walking-not-shoveling distance: $D^*_{\text{side,1}} = \Delta$
+- Area swept: $A_{\text{side,1}} = S\Delta$
+- Volume moved: $V_{\text{side,1}} = CS\Delta$
 
 Summed over all $N$ stripes on the left side:
 
@@ -278,9 +226,11 @@ $$
 
 ---
 
-### Total distance traveled
+### Analysis
 
-#### Shoveling distance $D$
+#### Total distance traveled
+
+##### Shoveling distance $D$
 
 $$
 \begin{aligned}
@@ -292,7 +242,7 @@ D &= D_{\text{mid}} + D_{\text{left}} + D_{\text{right}} \\
 \end{aligned}
 $$
 
-#### Walking-not-shoveling distance $D^*$
+##### Walking-not-shoveling distance $D^*$
 
 $$
 \begin{aligned}
@@ -303,9 +253,7 @@ D^* &= D^*_{\text{left}} + D^*_{\text{right}} \\
 \end{aligned}
 $$
 
----
-
-### Verify total volume moved
+#### Total volume moved
 
 Total swept area:
 
@@ -351,6 +299,8 @@ $$
 
 As $S \ll W$, the total distance traveled approaches twice the optimal value, with all inefficiency arising from walking that does not remove additional snow.
 
+---
+
 ## Planned Extensions
 
 This baseline ignores several real-world effects. Future sections can incrementally relax assumptions, for example:
@@ -370,7 +320,8 @@ This baseline ignores several real-world effects. Future sections can incrementa
 - $S$ = shovel width
 - $d(x,y)$ = snow depth function
 - $C$ = constant depth in base model
-- $D$ = distance traveled along a segment
+- $D$ = shoveling distance traveled along a path
+- $D^*$ = walking-not-shoveling distance (repositioning without clearing snow)
 - $A$ = swept area
 - $V$ = moved volume
 
