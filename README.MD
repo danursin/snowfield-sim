@@ -97,6 +97,8 @@ Given shovel width $S$ and constant depth $C$, a segment of length $D$ sweeps:
 
 The snake-pattern sweep minimizes both total distance traveled and total volume moved by ensuring the shovel passes over each point exactly once, achieving the lower bound $V_{\min} = CLW$ with no rework.
 
+![Scenario A: optimal snake path](images/scenario_a_snake.svg)
+
 ### Construction
 
 - Start at any corner.
@@ -159,6 +161,8 @@ The methodology analyzed here is:
     - After each push, walk back to the center lane without clearing any additional snow.
     - After returning to the center lane, advance to the next stripe in the length direction.
 3. Once the left side is fully cleared, repeat the same process for the right side.
+
+![Scenario B: center lane then outward](images/scenario_b_center_lane.svg)
 
 > **Note:** Advancing from one stripe to the next along the edge of the already-cleared center lane is assumed to incur zero distance cost.
 
