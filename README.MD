@@ -40,9 +40,9 @@ Let the snowfield be a rectangle of length $L$ and width $W$, with $L \ge W$.
 
 A snowfield is described by a depth function:
 
-$$
+```math
 d(x, y), \quad x \in [0, W],\; y \in [0, L], \quad \text{with } L \ge W.
-$$
+```
 
 ### Shovel
 
@@ -53,15 +53,15 @@ $$
 
 In the first two scenarios, we assume constant depth:
 
-$$
+```math
 d(x, y) = C \quad \text{for all } (x,y).
-$$
+```
 
 So the total volume of snow in the field is:
 
-$$
+```math
 V_{\text{field}} = \int_0^W \int_0^L C \, dy\, dx = C L W.
-$$
+```
 
 This value is a hard lower bound on volume moved if every unit of snow is moved exactly once and never re-moved.
 
@@ -69,13 +69,25 @@ This value is a hard lower bound on volume moved if every unit of snow is moved 
 
 For an axis-parallel segment:
 
-- Horizontal segment from $(x_0, y_0)$ to $(x_1, y_0)$ has length $D = |x_1 - x_0|$.
-- Vertical segment from $(x_0, y_0)$ to $(x_0, y_1)$ has length $D = |y_1 - y_0|$.
+- Horizontal segment from $(x_0, y_0)$ to $(x_1, y_0)$ has length:
+    ```math
+    D = |x_1 - x_0|.
+    ```
+- Vertical segment from $(x_0, y_0)$ to $(x_0, y_1)$ has length:
+    ```math
+    D = |y_1 - y_0|.
+    ```
 
 Given shovel width $S$ and constant depth $C$, a segment of length $D$ sweeps:
 
-- area: $A = DS$
-- volume: $V = AC = DSC$
+- area:
+    ```math
+    A = D S,
+    ```
+- volume:
+    ```math
+    V = A C = D S C.
+    ```
 
 ---
 
@@ -95,31 +107,40 @@ The snake-pattern sweep minimizes both total distance traveled and total volume 
 
 Since $S \mid L$, the number of passes is:
 
-$$
+```math
 N = \frac{L}{S}.
-$$
+```
 
 Each pass has length $W$, so the total distance is:
 
-$$
+```math
 D_{\text{opt}} = N \cdot W = \frac{L}{S} \, W = \frac{LW}{S}.
-$$
+```
 
 ### Analysis
 
 For each pass:
 
-- distance: $D_{\text{pass}} = W$
-- swept area: $A_{\text{pass}} = SW$
-- moved volume: $V_{\text{pass}} = CSW$
+- distance:
+    ```math
+    D_{\text{pass}} = W,
+    ```
+- swept area:
+    ```math
+    A_{\text{pass}} = S W,
+    ```
+- moved volume:
+    ```math
+    V_{\text{pass}} = C S W.
+    ```
 
 Total volume moved across all passes:
 
-$$
+```math
 V_{\text{opt}} = N \cdot V_{\text{pass}}
 = \frac{L}{S} \cdot (C S W)
 = C L W,
-$$
+```
 
 which matches the lower bound. This pattern is optimal under the baseline assumptions.
 
@@ -148,13 +169,13 @@ The methodology analyzed here is:
 Two quantities specific to this scenario:
 
 - Number of stripes along the length:
-    $$
+    ```math
     N = \frac{L}{S}
-    $$
+    ```
 - Remaining half-width on each side after clearing the center lane:
-    $$
+    ```math
     \Delta = \frac{W - S}{2}
-    $$
+    ```
 
 ---
 
@@ -163,21 +184,21 @@ Two quantities specific to this scenario:
 A single pass is made along the center of the snowfield.
 
 - Shoveling distance:
-    $$
+    ```math
     D_{\text{mid}} = L
-    $$
+    ```
 - Walking-not-shoveling distance:
-    $$
+    ```math
     D^*_{\text{mid}} = 0
-    $$
+    ```
 - Area swept:
-    $$
+    ```math
     A_{\text{mid}} = SL
-    $$
+    ```
 - Volume moved:
-    $$
+    ```math
     V_{\text{mid}} = CSL
-    $$
+    ```
 
 ---
 
@@ -187,29 +208,41 @@ At each stripe, snow is pushed from the edge of the center lane to the boundary 
 
 For one stripe on one side:
 
-- Shoveling distance: $D_{\text{side,1}} = \Delta$
-- Walking-not-shoveling distance: $D^*_{\text{side,1}} = \Delta$
-- Area swept: $A_{\text{side,1}} = S\Delta$
-- Volume moved: $V_{\text{side,1}} = CS\Delta$
+- Shoveling distance:
+    ```math
+    D_{\text{side,1}} = \Delta
+    ```
+- Walking-not-shoveling distance:
+    ```math
+    D^*_{\text{side,1}} = \Delta
+    ```
+- Area swept:
+    ```math
+    A_{\text{side,1}} = S\Delta
+    ```
+- Volume moved:
+    ```math
+    V_{\text{side,1}} = CS\Delta
+    ```
 
 Summed over all $N$ stripes on the left side:
 
 - Shoveling distance:
-    $$
+    ```math
     D_{\text{left}} = N\Delta
-    $$
+    ```
 - Walking-not-shoveling distance:
-    $$
+    ```math
     D^*_{\text{left}} = N\Delta
-    $$
+    ```
 - Area swept:
-    $$
+    ```math
     A_{\text{left}} = NS\Delta = L\Delta
-    $$
+    ```
 - Volume moved:
-    $$
+    ```math
     V_{\text{left}} = CL\Delta
-    $$
+    ```
 
 ---
 
@@ -217,12 +250,12 @@ Summed over all $N$ stripes on the left side:
 
 The right side is symmetric to the left side:
 
-$$
+```math
 D_{\text{right}} = N\Delta,\quad
 D^*_{\text{right}} = N\Delta,\quad
 A_{\text{right}} = L\Delta,\quad
 V_{\text{right}} = CL\Delta
-$$
+```
 
 ---
 
@@ -232,7 +265,7 @@ $$
 
 ##### Shoveling distance $D$
 
-$$
+```math
 \begin{aligned}
 D &= D_{\text{mid}} + D_{\text{left}} + D_{\text{right}} \\
   &= L + 2N\Delta \\
@@ -240,24 +273,24 @@ D &= D_{\text{mid}} + D_{\text{left}} + D_{\text{right}} \\
   &= L + \frac{L}{S}(W-S) \\
   &= \frac{LW}{S}
 \end{aligned}
-$$
+```
 
 ##### Walking-not-shoveling distance $D^*$
 
-$$
+```math
 \begin{aligned}
 D^* &= D^*_{\text{left}} + D^*_{\text{right}} \\
     &= 2N\Delta \\
     &= 2\left(\frac{L}{S}\right)\left(\frac{W-S}{2}\right) \\
     &= \frac{L}{S}(W-S)
 \end{aligned}
-$$
+```
 
 #### Total volume moved
 
 Total swept area:
 
-$$
+```math
 \begin{aligned}
 A &= A_{\text{mid}} + A_{\text{left}} + A_{\text{right}} \\
   &= SL + L\Delta + L\Delta \\
@@ -265,13 +298,13 @@ A &= A_{\text{mid}} + A_{\text{left}} + A_{\text{right}} \\
   &= SL + L(W-S) \\
   &= LW
 \end{aligned}
-$$
+```
 
 Total volume moved:
 
-$$
+```math
 V = CA = CLW
-$$
+```
 
 ---
 
@@ -279,23 +312,23 @@ $$
 
 The optimal snake-path total travel distance is:
 
-$$
+```math
 D_{\text{opt}} = \frac{LW}{S}
-$$
+```
 
 For this center-lane-then-outward method, total travel is:
 
-$$
+```math
 D + D^* = \frac{LW}{S} + \frac{L}{S}(W-S)
-$$
+```
 
 The ratio of total travel to the optimal path is:
 
-$$
+```math
 \frac{D + D^*}{D_{\text{opt}}}
 = \frac{2W - S}{W}
 = 2 - \frac{S}{W}
-$$
+```
 
 As $S \ll W$, the total distance traveled approaches twice the optimal value, with all inefficiency arising from walking that does not remove additional snow.
 
